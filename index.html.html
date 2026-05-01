@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
+body{background:#0f172a;color:#fff}
+
+/* Navbar */
+header{
+ position:sticky;top:0;z-index:1000;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:15px 40px;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px)
+}
+header h1{color:#38bdf8}
+nav a{margin:0 15px;text-decoration:none;color:#fff;transition:.3s}
+nav a:hover{color:#38bdf8}
+
+/* Hero */
+.hero{
+ height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;
+ background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+ url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+ background-size:cover;background-position:center
+}
+.hero h2{font-size:50px;margin-bottom:15px}
+.hero p{margin-bottom:20px}
+.hero button{
+ padding:12px 30px;border:none;border-radius:8px;
+ background:#38bdf8;color:#000;font-weight:bold;cursor:pointer;
+ transition:.3s
+}
+.hero button:hover{transform:scale(1.1)}
+
+section{padding:60px 40px;text-align:center}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{
+ background:#1e293b;border-radius:15px;overflow:hidden;
+ transition:.4s
+}
+.card img{width:100%;height:200px;object-fit:cover}
+.card h3{padding:10px}
+.card p{padding:0 10px 15px}
+.card:hover{transform:translateY(-10px) scale(1.03)}
+
+/* About */
+.about p{max-width:700px;margin:auto;line-height:1.6}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery-grid img{width:100%;border-radius:10px;transition:.3s}
+.gallery-grid img:hover{transform:scale(1.05)}
+
+/* Testimonials */
+.testimonial{background:#1e293b;padding:20px;border-radius:10px;margin:10px}
+
+/* Contact */
+form{max-width:500px;margin:auto;display:flex;flex-direction:column}
+input,textarea{
+ margin:10px 0;padding:12px;border:none;border-radius:8px
+}
+button.submit{
+ background:#38bdf8;color:#000;font-weight:bold;cursor:pointer
+}
+
+/* Footer */
+footer{background:#020617;padding:30px;text-align:center}
+footer a{color:#38bdf8;margin:0 10px;text-decoration:none}
+
+/* Responsive */
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ header{padding:15px 20px}
+ .hero h2{font-size:32px}
+ .grid{grid-template-columns:1fr}
+ .gallery-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Travel Explorer</h1>
+<nav>
+<a href="#home">Home</a>
+<a href="#destinations">Destinations</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div>
+<h2>Explore the World</h2>
+<p>Beaches, Mountains & Heritage — All in One Place</p>
+<button>Plan Your Trip</button>
+</div>
+</section>
+
+<section id="destinations">
+<h2>Featured Destinations</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"><h3>Beaches</h3><p>Relax by the sea with golden sands.</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"><h3>Mountains</h3><p>Adventure awaits in scenic hills.</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1599661046289-e31897846e41"><h3>Historical Sites</h3><p>Explore rich cultural heritage.</p></div>
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>About Us</h2>
+<p>We provide unforgettable travel experiences by connecting you to the most beautiful destinations across the globe. Whether you seek adventure or relaxation, we make your journey seamless and memorable.</p>
+</section>
+
+<section>
+<h2>Gallery</h2>
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+<img src="https://images.unsplash.com/photo-1599661046289-e31897846e41">
+<img src="https://images.unsplash.com/photo-1588416499018-1a5a4f02a7d6">
+</div>
+</section>
+
+<section>
+<h2>Testimonials</h2>
+<div class="testimonial">"Amazing experience! Highly recommended."</div>
+<div class="testimonial">"Best travel service I have ever used."</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<form onsubmit="handleSubmit(event)">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea rows="4" placeholder="Your Message"></textarea>
+<button class="submit">Send Message</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 Travel Explorer</p>
+<div>
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">Twitter</a>
+</div>
+</footer>
+
+<script>
+function handleSubmit(e){
+ e.preventDefault();
+ alert("Message sent successfully!");
+}
+</script>
+
+</body>
+</html>
